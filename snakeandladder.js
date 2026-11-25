@@ -3,8 +3,12 @@ const prompt = require("prompt-sync")();
 // usecase 8 - multiple players playing the game
 // usecase 1 - single player start position 0
 const start = 0;
-// usecase 4 - repeat till player reaches position 100
 const end = 100;
+// usecase-10 new ladder and snake positions
+let ladderstart = [8, 13, 40, 52, 88];
+let ladderend = [17, 24, 68, 71, 99];
+let snakestart = [19, 32, 54, 62, 94];
+let snakeend = [7, 18, 34, 47, 83];
 // play again option
 let play='';
 while(play!=='no'){
@@ -22,7 +26,7 @@ for(let i=0;i<number;i++){
 let dieCount = 0;
 let player = 0;
 let winner = null;
-
+// usecase 4 - repeat till player reaches position 100
 while (winner === null) {
 // usecase 2 - player rolls the die to get a number between 1 to 6
 const die = Math.floor(Math.random() * 6) + 1;
@@ -56,49 +60,19 @@ if (playerpositions[player] > end) {
     console.log("Cant go above 100, reset to:", playerpositions[player]);
 }
 // usecase 3 - for ladder and snake
-switch (playerpositions[player]) {
-    // fir ladders in board
-    case 8:
-        playerpositions[player] = 37;
-        console.log("Player", playernumber, "got a ladder and moved to position 37");
+for (let i = 0; i < ladderstart.length; i++) {
+    if (playerpositions[player] === ladderstart[i]) {
+        playerpositions[player] = ladderend[i];
+        console.log("Player", playernumber, "moved up to position", playerpositions[player]);
         break;
-    case 13:
-        playerpositions[player] = 34;
-        console.log("Player", playernumber, "got a ladder and moved to position 34");
+    }
+}
+for (let i = 0; i < snakestart.length; i++) {
+    if (playerpositions[player] === snakestart[i]) {
+        playerpositions[player] = snakeend[i];
+        console.log("Player", playernumber, "moved down to position", playerpositions[player]);
         break;
-    case 40:
-        playerpositions[player] = 68;
-        console.log("Player", playernumber, "got a ladder and moved to position 68");
-        break;
-    case 52:
-        playerpositions[player] = 81;
-        console.log("Player", playernumber, "got a ladder and moved to position 81");
-        break;
-    case 88:
-        playerpositions[player] = 99;
-        console.log("Player", playernumber, "got a ladder and moved to position 99");
-        break;
-        // for snake in board
-    case 17:
-        playerpositions[player] = 7;
-        console.log("Player", playernumber, "got a snake and moved to position 7");
-        break;
-    case 32:
-        playerpositions[player] = 18;
-        console.log("Player", playernumber, "got a snake and moved to position 18");
-        break;
-    case 54:
-        playerpositions[player] = 34;
-        console.log("Player", playernumber, "got a snake and moved to position 34");
-        break;
-    case 62:
-        playerpositions[player] = 19;
-        console.log("Player", playernumber, "got a snake and moved to position 19");
-        break;
-    case 94:
-        playerpositions[player] = 80;
-        console.log("Player", playernumber, "got a snake and moved to position 80");
-        break;  
+    }
 }
 console.log("Player", playernumber, "is at position", playerpositions[player]);
 if (playerpositions[player] === end) {
